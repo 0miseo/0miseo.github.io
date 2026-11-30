@@ -1,0 +1,2146 @@
+/* =====================================================
+   Maron (마롱) - 메인 스타일시트
+   순수 CSS & 자바스크립트 미사용 반응형 웹사이트
+   ===================================================== */
+
+/* 1. 디자인 시스템 & CSS 변수 정의 */
+:root {
+  /* 메인 테마 컬러 */
+  --primary: #ff6b8b;
+  --primary-hover: #ff5277;
+  --primary-light: #fff0f3;
+  --primary-soft: #ffe3e8;
+
+  /* 서브 & 보조 컬러 */
+  --accent-mint: #48bb78;
+  --accent-velvet: #9f1239;
+  --accent-gold: #f59e0b;
+
+  /* 뉴트럴 / 텍스트 컬러 */
+  --text-dark: #2d1817;
+  --text-main: #4a2c2a;
+  --text-muted: #7c5855;
+  --text-light: #9e7a77;
+  --bg-creamy: #fffcf8;
+  --bg-card: #ffffff;
+
+  /* 마카롱별 컬러 변수 */
+  --coque-strawberry: #ff758f;
+  --coque-strawberry-shadow: #e04b68;
+  --pied-strawberry: #d13b58;
+  --cream-vanilla: #fff9db;
+
+  --coque-mint: #6ee7b7;
+  --coque-mint-shadow: #34d399;
+  --pied-mint: #10b981;
+  --cream-choco: #5c3d2e;
+
+  --coque-vanilla: #fef08a;
+  --coque-vanilla-shadow: #facc15;
+  --pied-vanilla: #eab308;
+  --cream-milk: #ffffff;
+
+  --coque-blueberry: #c4b5fd;
+  --coque-blueberry-shadow: #a78bfa;
+  --pied-blueberry: #8b5cf6;
+  --cream-berry: #fbcfe8;
+
+  --coque-cheese: #fdba74;
+  --coque-cheese-shadow: #fb923c;
+  --pied-cheese: #f97316;
+  --cream-cheese: #fed7aa;
+
+  /* 폰트 및 유틸리티 */
+  --font-base: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-point: 'Gaegu', cursive, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 4px 12px rgba(230, 100, 130, 0.08);
+  --shadow-md: 0 10px 25px rgba(230, 100, 130, 0.12);
+  --shadow-lg: 0 18px 40px rgba(230, 100, 130, 0.16);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 기본 리셋 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-creamy);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+/* =====================================================
+   [핵심 애니메이션] 좌우 30도 흔들림 (@keyframes)
+   ===================================================== */
+@keyframes swingMacaron {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-30deg);
+    /* 왼쪽 30도 회전 */
+  }
+
+  50% {
+    transform: rotate(0deg);
+    /* 중앙 복귀 */
+  }
+
+  75% {
+    transform: rotate(30deg);
+    /* 오른쪽 30도 회전 */
+  }
+
+  100% {
+    transform: rotate(0deg);
+    /* 중앙 복귀 */
+  }
+}
+
+/* 마카롱 아이콘 공통 클래스 */
+.macaron-icon {
+  display: inline-block;
+  cursor: pointer;
+  transform-origin: center center;
+  animation: swingMacaron 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(180, 80, 100, 0.16));
+  transition: filter 0.3s ease;
+  user-select: none;
+}
+
+.macaron-icon:hover {
+  filter: drop-shadow(0 14px 22px rgba(180, 80, 100, 0.26));
+}
+
+/* 3번 마카롱 / no-shadow 옵션: 그림자 완전 제거 */
+.macaron-icon.no-shadow,
+.macaron-icon.no-shadow:hover {
+  filter: none !important;
+}
+
+/* =====================================================
+   순수 CSS 마카롱 아트 구조 (Pure CSS Macaron)
+   ===================================================== */
+.macaron-icon.pure-css {
+  width: 96px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 꼬끄 공통 */
+.pure-css .coque {
+  width: 96px;
+  position: relative;
+  background: var(--coque-main);
+  box-shadow: inset 0 -3px 6px var(--coque-shadow);
+  z-index: 2;
+}
+
+/* 윗쪽 꼬끄 */
+.pure-css .coque.top {
+  height: 34px;
+  border-radius: 48px 48px 10px 10px;
+  overflow: hidden;
+  margin-bottom: -2px;
+}
+
+/* 광택 효과 */
+.pure-css .coque.top .shine {
+  position: absolute;
+  top: 5px;
+  left: 20px;
+  width: 44px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58);
+  transform: rotate(-8deg);
+  filter: blur(1px);
+}
+
+/* 아랫쪽 꼬끄 */
+.pure-css .coque.bottom {
+  height: 28px;
+  border-radius: 8px 8px 44px 44px;
+  margin-top: -2px;
+  box-shadow: inset 0 3px 6px var(--coque-shadow);
+}
+
+/* 마카롱 프릴 / 삐에(Pied) */
+.pure-css .pied {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 6px;
+  border-radius: 4px;
+  background-image: radial-gradient(circle, var(--pied-color) 45%, transparent 50%);
+  background-size: 8px 8px;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+
+.pure-css .coque.top .pied {
+  bottom: 1px;
+}
+
+.pure-css .coque.bottom .pied {
+  top: 1px;
+}
+
+/* 크림 필링 */
+.pure-css .cream {
+  width: 90px;
+  height: 16px;
+  background: var(--cream-color);
+  border-radius: 10px;
+  z-index: 1;
+  position: relative;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid rgba(0, 0, 0, 0.03);
+}
+
+/* 개별 마카롱 테마 정의 */
+/* 1. 딸기마카롱 */
+.macaron-icon.strawberry {
+  --coque-main: var(--coque-strawberry);
+  --coque-shadow: var(--coque-strawberry-shadow);
+  --pied-color: var(--pied-strawberry);
+  --cream-color: var(--cream-vanilla);
+}
+
+/* 2. 민트초코 마카롱 */
+.macaron-icon.mint {
+  --coque-main: var(--coque-mint);
+  --coque-shadow: var(--coque-mint-shadow);
+  --pied-color: var(--pied-mint);
+  --cream-color: var(--cream-choco);
+}
+
+.pure-css .cream.choco {
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* 4. 바닐라 마카롱 */
+.macaron-icon.vanilla {
+  --coque-main: var(--coque-vanilla);
+  --coque-shadow: var(--coque-vanilla-shadow);
+  --pied-color: var(--pied-vanilla);
+  --cream-color: var(--cream-milk);
+}
+
+/* 5. 블루베리 요거트 마카롱 */
+.macaron-icon.blueberry {
+  --coque-main: var(--coque-blueberry);
+  --coque-shadow: var(--coque-blueberry-shadow);
+  --pied-color: var(--pied-blueberry);
+  --cream-color: var(--cream-berry);
+}
+
+/* 6. 황치즈 뽀또 마카롱 */
+.macaron-icon.cheddar {
+  --coque-main: var(--coque-cheese);
+  --coque-shadow: var(--coque-cheese-shadow);
+  --pied-color: var(--pied-cheese);
+  --cream-color: var(--cream-cheese);
+}
+
+/* SVG 마카롱 크기: 순수 CSS 마카롱(96px x 74px)과 완벽히 동일한 사이즈 매칭 */
+.macaron-icon.svg-type {
+  width: 96px;
+  height: 74px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.macaron-icon.svg-type svg {
+  display: block;
+  width: 96px;
+  height: 72px;
+}
+
+/* =====================================================
+   공통 버튼 & 뱃지 컴포넌트
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.btn-lg {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 107, 139, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 139, 0.45);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 2px solid #e8d0cf;
+}
+
+.btn-outline:hover {
+  background-color: #ffffff;
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.section-tag.light {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* =====================================================
+   레이아웃 & 공통 섹션
+   ===================================================== */
+.section-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 50px auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =====================================================
+   1. 헤더 (Header & Navigation)
+   ===================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 252, 248, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(240, 215, 218, 0.6);
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 로고 영역 */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+/* 미니 마카롱 로고 아이콘 */
+.mini-macaron-icon {
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: swingMacaron 2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.mini-coque {
+  width: 26px;
+  background: var(--primary);
+}
+
+.mini-coque.top {
+  height: 9px;
+  border-radius: 12px 12px 2px 2px;
+}
+
+.mini-cream {
+  width: 23px;
+  height: 4px;
+  background: #fff9db;
+  border-radius: 2px;
+}
+
+.mini-coque.bottom {
+  height: 7px;
+  border-radius: 2px 2px 12px 12px;
+}
+
+/* 내비게이션 메뉴 */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* 우측 헤더 그룹 (온라인 주문 & 햄버거 버튼) */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* =====================================================
+   햄버거 버튼 & 토글 체크박스 (Pure CSS)
+   ===================================================== */
+/* 체크박스 숨김 */
+.drawer-toggle-input {
+  display: none;
+}
+
+/* 햄버거 버튼 */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 107, 139, 0.25);
+  user-select: none;
+}
+
+.hamburger-btn:hover {
+  background: var(--primary-soft);
+  transform: scale(1.05);
+}
+
+.hamburger-btn .bar {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background-color: var(--text-dark);
+  border-radius: 4px;
+  transition: transform 0.4s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+/* 햄버거 버튼 활성화 상태 (체크 시 X로 변형) */
+#drawer-toggle:checked~.header .hamburger-btn {
+  background: var(--primary);
+}
+
+#drawer-toggle:checked~.header .hamburger-btn .bar {
+  background-color: #ffffff;
+}
+
+#drawer-toggle:checked~.header .hamburger-btn .bar-1 {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+#drawer-toggle:checked~.header .hamburger-btn .bar-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+#drawer-toggle:checked~.header .hamburger-btn .bar-3 {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* =====================================================
+   사이드 드로어 (화면의 1/4 사이즈 & 1.5초 슬라이드 인 애니메이션)
+   ===================================================== */
+/* 어두운 배경 오버레이 (1.5초 페이드 인/아웃) */
+.drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(43, 24, 23, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
+  cursor: pointer;
+}
+
+#drawer-toggle:checked~.drawer-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 사이드 드로어: 가로 사이즈를 쾌적하게 확장한 드로어 & 우측 1.5초 슬라이드 인 애니메이션 */
+.side-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 22%;
+  min-width: 280px;
+  max-width: 360px;
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid rgba(240, 215, 218, 0.85);
+  box-shadow: -15px 0 40px rgba(220, 80, 110, 0.15);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  /* 1.5초 동안 우측 바깥에서 안쪽으로 매끄럽게 밀고 들어옴 */
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 1.5s ease;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 커스텀 스크롤바 */
+.side-drawer::-webkit-scrollbar {
+  width: 5px;
+}
+
+.side-drawer::-webkit-scrollbar-thumb {
+  background: var(--primary-soft);
+  border-radius: 4px;
+}
+
+/* 체크박스 체크 시 화면에 1.5초 동안 우측에서 쑥 밀고 들어옴 */
+#drawer-toggle:checked~.side-drawer {
+  transform: translateX(0);
+}
+
+/* 드로어 상단 헤더 */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 18px 16px 18px;
+  border-bottom: 1px solid #f6e4e4;
+  background: var(--bg-creamy);
+}
+
+.drawer-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  margin-bottom: 2px;
+}
+
+.drawer-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.drawer-close-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #ecd8d8;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.drawer-close-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: rotate(90deg);
+}
+
+/* 드로어 본문 */
+.drawer-body {
+  padding: 16px 18px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-intro {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #ebd7d6;
+}
+
+/* 요약 내비게이션 리스트 */
+.drawer-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.summary-item {
+  border-radius: var(--radius-sm);
+  background: var(--bg-creamy);
+  border: 1px solid #f3e2e2;
+  transition: var(--transition);
+}
+
+.summary-item:hover {
+  background: #fff0f3;
+  border-color: var(--primary-soft);
+  transform: translateX(-3px);
+  box-shadow: 0 3px 8px rgba(255, 107, 139, 0.12);
+}
+
+.summary-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.summary-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: #ffffff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(255, 107, 139, 0.15);
+}
+
+.summary-content {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.summary-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.summary-link:hover .summary-title {
+  color: var(--primary);
+}
+
+.summary-desc {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* 드로어 하단 푸터 */
+.drawer-footer {
+  padding: 16px 18px;
+  background: var(--bg-creamy);
+  border-top: 1px solid #f6e4e4;
+  text-align: center;
+}
+
+.drawer-contact {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.drawer-subtext {
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+.drawer-contact {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.drawer-subtext {
+  font-size: 0.66rem;
+  color: var(--text-light);
+}
+
+.drawer-contact {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.drawer-subtext {
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+/* =====================================================
+   2. 히어로 배너 섹션 (Hero)
+   ===================================================== */
+.hero-section {
+  background: radial-gradient(circle at 80% 20%, #ffe3e8 0%, #fffcf8 65%);
+  padding: 70px 24px 90px 24px;
+  overflow: hidden;
+}
+
+.hero-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.hero-title .highlight {
+  color: var(--primary);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 35px;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 45px;
+}
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 25px;
+  border-top: 1px solid #ebd7d6;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+
+.trust-item span {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.trust-divider {
+  width: 1px;
+  height: 32px;
+  background-color: #ebd7d6;
+}
+
+/* 히어로 마카롱 쇼케이스 카드 */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-showcase-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  padding: 40px 30px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  position: relative;
+}
+
+.macaron-trio {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 15px;
+  padding: 20px 0 30px 0;
+}
+
+.trio-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* =====================================================
+   히어로 쇼케이스 마카롱: 상시 애니메이션 제거 & 호버 인터랙션
+   ===================================================== */
+/* 기본 상태: 상시 애니메이션 제거, 정적인 상태로 대기 */
+.macaron-trio .macaron-icon {
+  animation: none;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  cursor: pointer;
+}
+
+/* 마우스 호버 시: 위로 살짝 퐁 떠오르며 확대되는 쫀득한 반응 */
+.macaron-trio .macaron-icon:hover {
+  transform: translateY(-10px) scale(1.12);
+  filter: drop-shadow(0 16px 24px rgba(180, 80, 100, 0.28));
+}
+
+/* 클릭(액티브) 시: 살짝 눌리는 느낌 */
+.macaron-trio .macaron-icon:active {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* 마카롱 호버 시 하단 라벨 텍스트도 핑크로 반응 */
+.trio-item:hover .trio-label {
+  color: var(--primary);
+  transform: translateY(-2px);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.trio-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.showcase-deco-tag {
+  display: inline-block;
+  background: #fdf2f4;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+}
+
+/* =====================================================
+   3. 브랜드 소개 (About Features)
+   ===================================================== */
+.about-section {
+  background-color: #ffffff;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  background: var(--bg-creamy);
+  border-radius: var(--radius-md);
+  padding: 40px 28px;
+  text-align: center;
+  transition: var(--transition);
+  border: 1px solid #f2e2e1;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-soft);
+}
+
+.feature-icon {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* =====================================================
+   4. 마카롱 메뉴 라인업 (Menu Section)
+   ===================================================== */
+.menu-section {
+  background-color: var(--bg-creamy);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.menu-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #fae8e8;
+  transition: var(--transition);
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-soft);
+}
+
+/* 뱃지 */
+.menu-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+.menu-badge.best {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.menu-badge.pop {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.menu-badge.special {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.menu-icon-wrap {
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0 20px 0;
+  text-decoration: none;
+}
+
+/* 시그니처 마카롱 컬렉션: 상시 회전 애니메이션 제거 & 호버 시 통통 튀는 반응 */
+.menu-card .macaron-icon {
+  animation: none !important;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  cursor: pointer;
+}
+
+/* 카드 또는 마카롱에 마우스 호버 시: 위로 10px 퐁 떠오르며 살짝 커지는 탄성 반응 */
+.menu-card:hover .macaron-icon {
+  transform: translateY(-10px) scale(1.12);
+  filter: drop-shadow(0 16px 24px rgba(180, 80, 100, 0.28));
+}
+
+/* 레드벨벳 마카롱(no-shadow)은 그림자 없음 유지 */
+.menu-card:hover .macaron-icon.no-shadow {
+  filter: none !important;
+}
+
+/* 클릭(액티브) 시 살짝 눌리는 탄성 피드백 */
+.menu-card .macaron-icon:active {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.menu-card:hover .menu-name a {
+  color: var(--primary);
+  transition: color 0.25s ease;
+}
+
+.menu-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.menu-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.menu-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  text-align: center;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.menu-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px dashed #f2dfdf;
+}
+
+.menu-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.btn-cart {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+}
+
+.btn-cart:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* =====================================================
+   5. 선물세트 섹션 (Gift Box)
+   ===================================================== */
+.gift-section {
+  background: #ffffff;
+}
+
+.gift-banner {
+  background: linear-gradient(135deg, #ff758f 0%, #ff4b72 100%);
+  border-radius: var(--radius-lg);
+  padding: 60px 48px;
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(255, 75, 114, 0.25);
+}
+
+.gift-content {
+  max-width: 680px;
+}
+
+.gift-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.gift-desc {
+  font-size: 1.05rem;
+  opacity: 0.92;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.gift-boxes-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.gift-box-option {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.gift-box-option:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+.gift-box-option.featured {
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.badge-rec {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.gift-box-option h4 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.gift-box-option p {
+  font-size: 0.88rem;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.gift-box-option strong {
+  font-size: 1.35rem;
+  display: block;
+}
+
+.gift-actions .btn-primary {
+  background-color: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.gift-actions .btn-primary:hover {
+  background-color: #fff0f3;
+  color: var(--primary-hover);
+}
+
+/* =====================================================
+   6. 리뷰 섹션 (Reviews)
+   ===================================================== */
+.review-section {
+  background-color: var(--bg-creamy);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.review-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 32px 26px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #f5e4e4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-stars {
+  color: #fbbf24;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #f6e8e8;
+}
+
+.user-avatar {
+  font-size: 1.6rem;
+  width: 42px;
+  height: 42px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.user-info span {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* =====================================================
+   7. 매장 안내 (Store)
+   ===================================================== */
+.store-section {
+  background-color: #ffffff;
+}
+
+.store-card {
+  background: var(--bg-creamy);
+  border: 1px solid #f0dedd;
+  border-radius: var(--radius-lg);
+  padding: 50px 40px;
+}
+
+.store-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.store-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.store-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.store-details li {
+  background: #ffffff;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid #f3e3e2;
+}
+
+.store-details strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.store-details span {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* =====================================================
+   8. 푸터 (Footer)
+   ===================================================== */
+.footer {
+  background-color: #2b1817;
+  color: #f7e6e5;
+  padding: 60px 24px 30px 24px;
+}
+
+.footer-container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand .logo-text {
+  color: #ffffff;
+}
+
+.footer-slogan {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  opacity: 0.75;
+  max-width: 300px;
+}
+
+.footer-links-group {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-col h4 {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.88rem;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+.footer-col a:hover {
+  opacity: 1;
+  color: var(--primary);
+}
+
+.footer-bottom {
+  padding-top: 25px;
+  text-align: center;
+}
+
+.copyright {
+  font-size: 0.82rem;
+  opacity: 0.6;
+}
+
+/* =====================================================
+   9. 반응형 미디어 쿼리 (Responsive Web)
+   ===================================================== */
+
+/* 태블릿 (992px 이하) */
+@media screen and (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-trust {
+    justify-content: center;
+  }
+
+  .features-grid,
+  .menu-grid,
+  .review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .store-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 모바일 (768px 이하) */
+@media screen and (max-width: 768px) {
+
+  .nav-menu,
+  .header-cta {
+    display: none;
+  }
+
+  .header-container {
+    justify-content: space-between;
+  }
+
+  .side-drawer {
+    width: 75%;
+    min-width: 260px;
+    height: 100vh;
+    top: 0;
+    right: 0;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .features-grid,
+  .menu-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-boxes-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-banner {
+    padding: 40px 24px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links-group {
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .section-container {
+    padding: 60px 16px;
+  }
+}
+
+/* =====================================================
+   10. 마카롱 상세 & 구매 페이지 (Detail & Purchase Page)
+   ===================================================== */
+
+/* 테마 1: 딸기마카롱 (Lovely & Berry Pink) */
+body.theme-strawberry {
+  --theme-main: #ff4d6d;
+  --theme-main-hover: #e03253;
+  --theme-sub: #ff758f;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ffe0e6 0%, #fffbf8 65%);
+  --theme-card-bg: #fff5f7;
+  --theme-border: #f8cfd7;
+  --theme-tag-bg: #ffe4e9;
+  --theme-text: #4a242a;
+}
+
+/* 테마 2: 민트초코 마카롱 (Fresh Mint & Dark Choco) */
+body.theme-mint {
+  --theme-main: #10b981;
+  --theme-main-hover: #059669;
+  --theme-sub: #34d399;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #d1fae5 0%, #fffcf8 65%);
+  --theme-card-bg: #f0fdf4;
+  --theme-border: #c6f0d8;
+  --theme-tag-bg: #dcfce7;
+  --theme-text: #1d3a2e;
+}
+
+/* 테마 3: 레드벨벳 마카롱 (Classic Wine & Cream Cheese) */
+body.theme-redvelvet {
+  --theme-main: #9f1239;
+  --theme-main-hover: #881337;
+  --theme-sub: #be123c;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ffe4e6 0%, #fffbf8 65%);
+  --theme-card-bg: #fff1f2;
+  --theme-border: #fecdd3;
+  --theme-tag-bg: #ffe4e6;
+  --theme-text: #4c0519;
+}
+
+
+/* 테마 4: 순수우유 바닐라 마카롱 (Warm Ivory & Pure Vanilla) */
+body.theme-vanilla {
+  --theme-main: #ca8a04;
+  --theme-main-hover: #a16207;
+  --theme-sub: #eab308;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #fef9c3 0%, #fffdf8 65%);
+  --theme-card-bg: #fefce8;
+  --theme-border: #fef08a;
+  --theme-tag-bg: #fef9c3;
+  --theme-text: #543b18;
+}
+
+/* 테마 5: 블루베리 요거트 마카롱 (Dreamy Violet & Fresh Berry) */
+body.theme-blueberry {
+  --theme-main: #7c3aed;
+  --theme-main-hover: #6d28d9;
+  --theme-sub: #8b5cf6;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ede9fe 0%, #faf5ff 65%);
+  --theme-card-bg: #f5f3ff;
+  --theme-border: #ddd6fe;
+  --theme-tag-bg: #ede9fe;
+  --theme-text: #3b186b;
+}
+
+/* 테마 6: 황치즈 뽀또 마카롱 (Crispy Cheddar & Warm Amber) */
+body.theme-cheese {
+  --theme-main: #ea580c;
+  --theme-main-hover: #c2410c;
+  --theme-sub: #f97316;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ffedd5 0%, #fffbf5 65%);
+  --theme-card-bg: #fff7ed;
+  --theme-border: #fed7aa;
+  --theme-tag-bg: #ffedd5;
+  --theme-text: #572007;
+}
+
+/* 테마 4: 순수우유 바닐라 마카롱 (Warm Ivory & Pure Vanilla) */
+body.theme-vanilla {
+  --theme-main: #ca8a04;
+  --theme-main-hover: #a16207;
+  --theme-sub: #eab308;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #fef9c3 0%, #fffdf8 65%);
+  --theme-card-bg: #fefce8;
+  --theme-border: #fef08a;
+  --theme-tag-bg: #fef9c3;
+  --theme-text: #543b18;
+}
+
+/* 테마 5: 블루베리 요거트 마카롱 (Dreamy Violet & Fresh Berry) */
+body.theme-blueberry {
+  --theme-main: #7c3aed;
+  --theme-main-hover: #6d28d9;
+  --theme-sub: #8b5cf6;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ede9fe 0%, #faf5ff 65%);
+  --theme-card-bg: #f5f3ff;
+  --theme-border: #ddd6fe;
+  --theme-tag-bg: #ede9fe;
+  --theme-text: #3b186b;
+}
+
+/* 테마 6: 황치즈 뽀또 마카롱 (Crispy Cheddar & Warm Amber) */
+body.theme-cheese {
+  --theme-main: #ea580c;
+  --theme-main-hover: #c2410c;
+  --theme-sub: #f97316;
+  --theme-bg-gradient: radial-gradient(circle at 80% 20%, #ffedd5 0%, #fffbf5 65%);
+  --theme-card-bg: #fff7ed;
+  --theme-border: #fed7aa;
+  --theme-tag-bg: #ffedd5;
+  --theme-text: #572007;
+}
+
+/* 상세 페이지 헤더 */
+.detail-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--theme-main);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--theme-tag-bg);
+  transition: var(--transition);
+}
+
+.btn-back:hover {
+  background: var(--theme-main);
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+/* 상품 히어로 주문 영역 */
+.detail-hero-section {
+  background: var(--theme-bg-gradient);
+  padding: 60px 24px 80px 24px;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.detail-hero-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* 좌측 비주얼 스테이지 */
+.detail-visual-box {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 50px 30px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.detail-macaron-stage {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+/* 대형 주인공 마카롱: 상시 애니메이션 제거, 훨씬 더 크게(2.2배) 확대 & 마우스 호버 반응 */
+.large-macaron {
+  animation: none !important;
+  transform: scale(2.2);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  cursor: pointer;
+}
+
+.large-macaron:hover {
+  transform: scale(2.35) translateY(-8px);
+  filter: drop-shadow(0 20px 32px rgba(180, 80, 100, 0.32));
+}
+
+.large-macaron.no-shadow:hover {
+  filter: none !important;
+}
+
+.large-macaron:active {
+  transform: scale(2.15) translateY(-4px);
+}
+
+.visual-badge-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.visual-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--theme-card-bg);
+  color: var(--theme-main);
+  border: 1px solid var(--theme-border);
+}
+
+/* 우측 상품 정보 및 주문 폼 */
+.detail-info-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--theme-main);
+  background: var(--theme-tag-bg);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+
+.product-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--theme-text);
+  line-height: 1.25;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.product-eng-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: 'Outfit', sans-serif;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: 1.1rem;
+}
+
+.product-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ebd7d6;
+  margin-bottom: 24px;
+}
+
+.product-price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--theme-main);
+}
+
+.product-price-unit {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.product-desc {
+  font-size: 1.05rem;
+  color: var(--theme-text);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* 맛 밸런스 프로필 바 */
+.taste-profile-wrap {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 25px;
+}
+
+.taste-profile-wrap h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--theme-text);
+  margin-bottom: 14px;
+}
+
+.taste-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taste-bar-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 45px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--theme-text);
+}
+
+.taste-meter {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.taste-meter-fill {
+  height: 100%;
+  background: var(--theme-main);
+  border-radius: var(--radius-full);
+}
+
+.taste-score {
+  text-align: right;
+  font-weight: 700;
+  color: var(--theme-main);
+}
+
+/* 주문 옵션 선택 폼 */
+.order-form {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid #ebd7d6;
+  padding: 24px;
+  margin-bottom: 25px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed #ebd7d6;
+}
+
+.form-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.form-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+/* 수량 선택기 */
+.qty-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ebd7d6;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-creamy);
+}
+
+.qty-input {
+  width: 50px;
+  height: 36px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+/* 포장 선택 셀렉트 */
+.package-select {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #ebd7d6;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: var(--theme-text);
+  font-family: inherit;
+  font-weight: 500;
+}
+
+/* 보냉팩 체크박스 */
+.icepack-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.icepack-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--theme-main);
+}
+
+/* 구매 CTA 버튼 그룹 */
+.purchase-cta-group {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 14px;
+}
+
+.btn-buy-now {
+  background: var(--theme-main);
+  color: #ffffff;
+  padding: 16px 24px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.btn-buy-now:hover {
+  background: var(--theme-main-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.btn-add-cart {
+  background: #ffffff;
+  color: var(--theme-main);
+  border: 2px solid var(--theme-main);
+  padding: 16px 24px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.btn-add-cart:hover {
+  background: var(--theme-tag-bg);
+  transform: translateY(-2px);
+}
+
+/* 상세 스토리 & 페어링 섹션 */
+.story-section {
+  background: #ffffff;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.story-card {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 35px 26px;
+  text-align: center;
+}
+
+.story-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.story-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--theme-text);
+  margin-bottom: 10px;
+}
+
+.story-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* 다른 마카롱 추천 네비게이션 섹션 */
+.explore-section {
+  background: var(--bg-creamy);
+  border-top: 1px solid #f0dedd;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 800px;
+  margin: 40px auto 0 auto;
+}
+
+.explore-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 30px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid #fae8e8;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+
+.explore-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--theme-main);
+}
+
+/* 하단 다른 종류 마카롱: 상시 애니메이션 제거 & 호버 시 통통 튀는 반응 */
+.explore-card .macaron-icon {
+  animation: none !important;
+  transform: translateY(0) scale(0.9);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+}
+
+/* 카드에 마우스 호버 시: 마카롱이 위로 8px 퐁 떠오르며 살짝 확대 */
+.explore-card:hover .macaron-icon {
+  transform: translateY(-8px) scale(1.05);
+  filter: drop-shadow(0 14px 22px rgba(180, 80, 100, 0.28));
+}
+
+.explore-card:hover .macaron-icon.no-shadow {
+  filter: none !important;
+}
+
+.explore-card-info h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.explore-card-info p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.explore-link-text {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--theme-main);
+}
+
+/* 상세페이지 반응형 미디어 쿼리 */
+@media screen and (max-width: 992px) {
+  .detail-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .product-title {
+    font-size: 2.1rem;
+  }
+
+  .purchase-cta-group {
+    grid-template-columns: 1fr;
+  }
+}
