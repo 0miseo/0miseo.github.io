@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>딸기마카롱 - Maron 시그니처 디저트</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;800&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="page-detail theme-strawberry">
+
+  <!-- ==================== 상단 헤더 ==================== -->
+  <header class="header">
+    <div class="header-container">
+      <div class="detail-header-nav">
+        <a href="index.html" class="btn-back">← 메인 홈으로</a>
+      </div>
+
+      <a href="index.html" class="brand-logo">
+        <div class="mini-macaron-icon">
+          <div class="mini-coque top"></div>
+          <div class="mini-cream"></div>
+          <div class="mini-coque bottom"></div>
+        </div>
+        <span class="logo-text">Maron</span>
+      </a>
+
+      <div class="header-cta">
+        <a href="#order-form" class="btn btn-primary btn-sm">지금 주문하기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 상품 구매 & 히어로 섹션 ==================== -->
+  <section class="detail-hero-section">
+    <div class="detail-hero-grid">
+      <!-- 좌측: 대형 마카롱 쇼케이스 -->
+      <div class="detail-visual-box">
+        <div class="detail-macaron-stage">
+          <div class="macaron-icon pure-css strawberry large-macaron" title="상큼달콤 딸기마카롱">
+            <div class="coque top">
+              <span class="shine"></span>
+              <div class="pied"></div>
+            </div>
+            <div class="cream"></div>
+            <div class="coque bottom">
+              <div class="pied"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-badge-group">
+          <span class="visual-badge">🍓 100% 국산 생딸기</span>
+          <span class="visual-badge">🧈 프랑스 고메 버터</span>
+          <span class="visual-badge">✨ 저당 수제 꼬끄</span>
+        </div>
+      </div>
+
+      <!-- 우측: 상품 정보 및 주문 폼 -->
+      <div class="detail-info-box">
+        <span class="product-tag">BEST SELLER</span>
+        <h1 class="product-title">딸기마카롱</h1>
+        <p class="product-eng-title">Strawberry Cream Macaron</p>
+
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <strong>4.9점</strong>
+          <span>(고객 후기 1,840개)</span>
+        </div>
+
+        <div class="product-price-wrap">
+          <span class="product-price">₩2,800</span>
+          <span class="product-price-unit">/ 1개입 (개별 밀봉 포장)</span>
+        </div>
+
+        <p class="product-desc">
+          국산 논산 생딸기로 직접 졸여낸 상큼한 수제 콩포트와 최고급 바닐라빈 버터크림이 입안 가득
+          싱그럽고 부드럽게 퍼져나가는 Maron의 부동의 1위 시그니처 마카롱입니다.
+        </p>
+
+        <!-- 맛 밸런스 프로필 -->
+        <div class="taste-profile-wrap">
+          <h2>🍓 테이스팅 밸런스</h2>
+          <div class="taste-bar-list">
+            <div class="taste-bar-item">
+              <span>상큼함</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 90%;"></div>
+              </div>
+              <span class="taste-score">4.5 / 5</span>
+            </div>
+            <div class="taste-bar-item">
+              <span>달콤함</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 60%;"></div>
+              </div>
+              <span class="taste-score">3.0 / 5</span>
+            </div>
+            <div class="taste-bar-item">
+              <span>꼬끄 쫀득함</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 95%;"></div>
+              </div>
+              <span class="taste-score">4.8 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 구매 옵션 선택 -->
+        <form id="order-form" class="order-form" onsubmit="event.preventDefault(); alert('딸기마카롱이 주문 목록에 담겼습니다! 🍓');">
+          <div class="form-row">
+            <label class="form-label">주문 수량</label>
+            <div class="qty-selector">
+              <input type="number" class="qty-input" value="1" min="1" max="50">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">포장 패키지</label>
+            <select class="package-select">
+              <option value="single">단품 개별 위생 포장 (기본)</option>
+              <option value="box6">로맨틱 6구 선물 상자 (+₩1,000)</option>
+              <option value="box12">프리미엄 12구 선물 상자 (+₩2,000)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">신선 보냉팩</label>
+            <label class="icepack-label">
+              <input type="checkbox" checked>
+              <span>안심 보냉팩 + 아이스젤 추가 (+₩500)</span>
+            </label>
+          </div>
+
+          <div class="purchase-cta-group" style="margin-top: 20px;">
+            <button type="submit" class="btn-add-cart">장바구니 담기</button>
+            <button type="submit" class="btn-buy-now">바로 구매하기 🍓</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 파티시에 시크릿 스토리 ==================== -->
+  <section class="story-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">TASTING NOTE & STORY</span>
+        <h2 class="section-title">딸기마카롱이 맛있는 이유</h2>
+        <p class="section-subtitle">한 입 베어 무는 순간 느껴지는 딸기의 상큼한 축제</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-card-icon">🍓</div>
+          <h3>논산 생딸기 콩포트</h3>
+          <p>화학 착향료 대신 제철 국산 딸기 과육을 직접 정성스레 끓여내어 자연스러운 딸기 본연의 풍미를 담았습니다.</p>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-icon">🧈</div>
+          <h3>천연 바닐라빈 크림</h3>
+          <p>마다가스카르산 바닐라빈 콕콕 박힌 부드러운 고메 버터크림이 딸기의 상큼함을 기분 좋게 감싸 안아줍니다.</p>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-icon">☕</div>
+          <h3>추천 페어링 티</h3>
+          <p>달콤한 베리 향을 더욱 돋보이게 해주는 얼그레이 홍차나 따뜻한 아메리카노와 함께 드시면 더욱 완벽합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 다른 마카롱 둘러보기 ==================== -->
+  <section class="explore-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">OTHER FLAVORS</span>
+        <h2 class="section-title">다른 시그니처 마카롱도 만나보세요</h2>
+      </div>
+
+      <div class="explore-grid">
+        <!-- 민트초코 이동 카드 -->
+        <a href="mint.html" class="explore-card">
+          <div class="macaron-icon pure-css mint">
+            <div class="coque top"><span class="shine"></span>
+              <div class="pied"></div>
+            </div>
+            <div class="cream choco"></div>
+            <div class="coque bottom">
+              <div class="pied"></div>
+            </div>
+          </div>
+          <div class="explore-card-info">
+            <h3>민트초코 마카롱</h3>
+            <p>상쾌한 민트와 벨기에산 다크 가나슈의 만남</p>
+            <span class="explore-link-text">상세보기 및 구매하기 →</span>
+          </div>
+        </a>
+
+        <!-- 레드벨벳 이동 카드 -->
+        <a href="redvelvet.html" class="explore-card">
+          <div class="macaron-icon svg-type no-shadow">
+            <svg viewBox="14 21 72 54" width="96" height="72">
+              <rect x="18" y="58" width="64" height="14" rx="7" fill="#9f1239" />
+              <ellipse cx="50" cy="64" rx="32" ry="7" fill="#be123c" />
+              <path d="M18,65 Q25,72 35,68 Q45,74 55,68 Q65,74 75,68 Q82,72 82,65" stroke="#881337" stroke-width="2.5"
+                fill="none" stroke-linecap="round" />
+              <path d="M22,70 C28,78 72,78 78,70" fill="#9f1239" />
+              <rect x="20" y="47" width="60" height="15" rx="7.5" fill="#fdfbf7" />
+              <ellipse cx="50" cy="54" rx="29" ry="6" fill="#ffffff" />
+              <path d="M16,46 C16,22 84,22 84,46 C84,50 16,50 16,46 Z" fill="#be123c" />
+              <ellipse cx="50" cy="46" rx="34" ry="6.5" fill="#9f1239" />
+              <path d="M16,46 Q24,53 34,49 Q44,55 54,49 Q64,55 74,49 Q84,53 84,46" stroke="#881337" stroke-width="2.5"
+                fill="none" stroke-linecap="round" />
+              <path d="M30,30 C40,24 60,24 70,30" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"
+                fill="none" />
+            </svg>
+          </div>
+          <div class="explore-card-info">
+            <h4>레드벨벳 마카롱</h4>
+            <p>매혹적인 코코아 꼬끄와 프랑스 끼리 크림치즈</p>
+            <span class="explore-link-text">상세보기 및 구매하기 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 푸터 ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Maron. All rights reserved. Made with Pure CSS.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

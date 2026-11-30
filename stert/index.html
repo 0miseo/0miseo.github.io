@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maron - 프리미엄 수제 마카롱 전문점</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 구글 폰트: 한글 본문 및 영문 포인트 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;800&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ==================== 순수 CSS 햄버거 토글용 체크박스 ==================== -->
+  <input type="checkbox" id="drawer-toggle" class="drawer-toggle-input">
+
+  <!-- ==================== 1. 상단 내비게이션 (GNB) ==================== -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="brand-logo">
+        <div class="mini-macaron-icon">
+          <div class="mini-coque top"></div>
+          <div class="mini-cream"></div>
+          <div class="mini-coque bottom"></div>
+        </div>
+        <span class="logo-text">Maron</span>
+      </a>
+
+      <!-- 데스크탑 메뉴 -->
+      <nav class="nav-menu">
+        <a href="#about" class="nav-link">브랜드 소개</a>
+        <a href="#menu" class="nav-link">마카롱 메뉴</a>
+        <a href="#gift" class="nav-link">선물세트</a>
+        <a href="#review" class="nav-link">고객리뷰</a>
+        <a href="#store" class="nav-link">매장안내</a>
+      </nav>
+
+      <!-- 우측 CTA 및 햄버거 버튼 -->
+      <div class="header-right">
+        <div class="header-cta">
+          <a href="#menu" class="btn btn-primary btn-sm">온라인 주문하기</a>
+        </div>
+        <label for="drawer-toggle" class="hamburger-btn">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 사이드 드로어 (전체 화면 20% 사이즈 & 3s 애니메이션) ==================== -->
+  <!-- 어두운 배경 오버레이 (클릭 시 닫힘) -->
+  <label for="drawer-toggle" class="drawer-backdrop"></label>
+
+  <aside class="side-drawer" aria-label="Maron 사이트 요약 가이드">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span class="drawer-badge">SITE GUIDE</span>
+        <h3 class="drawer-title">Maron 핵심 요약</h3>
+      </div>
+      <label for="drawer-toggle" class="drawer-close-btn" title="닫기">&times;</label>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        한눈에 살펴보는 마롱의 달콤한 이야기입니다.<br>
+        항목을 누르면 해당 위치로 바로 이동합니다.
+      </p>
+
+      <nav class="drawer-nav">
+        <ul class="drawer-summary-list">
+          <li class="summary-item">
+            <a href="#about" class="summary-link">
+              <span class="summary-num">01</span>
+              <div class="summary-content">
+                <strong class="summary-title">브랜드 철학 & 원칙</strong>
+                <p class="summary-desc">100% 캘리포니아 아몬드 가루와 프랑스 고메 버터로 빚은 건강한 저당 레시피</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="summary-item">
+            <a href="#menu" class="summary-link">
+              <span class="summary-num">02</span>
+              <div class="summary-content">
+                <strong class="summary-title">시그니처 마카롱 메뉴</strong>
+                <p class="summary-desc">딸기, 민트초코, 레드벨벳, 바닐라, 블루베리, 황치즈 6종 컬렉션</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="summary-item">
+            <a href="#gift" class="summary-link">
+              <span class="summary-num">03</span>
+              <div class="summary-content">
+                <strong class="summary-title">프리미엄 선물세트</strong>
+                <p class="summary-desc">실크 리본과 전용 박스로 마음을 전하는 6구 및 12구 로맨틱 패키지</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="summary-item">
+            <a href="#review" class="summary-link">
+              <span class="summary-num">04</span>
+              <div class="summary-content">
+                <strong class="summary-title">고객 리얼 리뷰</strong>
+                <p class="summary-desc">평점 4.9점, 5,200여 분이 극찬한 쫀득한 꼬끄와 깊은 풍미의 솔직 후기</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="summary-item">
+            <a href="#store" class="summary-link">
+              <span class="summary-num">05</span>
+              <div class="summary-content">
+                <strong class="summary-title">매장 위치 & 방문 안내</strong>
+                <p class="summary-desc">서울 마포구 달콤로 아뜰리에 운영 시간(11:30~20:00) 및 포장/배달 정보</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <p class="drawer-contact">📞 02-1234-5678</p>
+      <span class="drawer-subtext">달콤한 하루를 Maron과 함께하세요</span>
+    </div>
+  </aside>
+
+  <!-- ==================== 2. 히어로 배너 섹션 ==================== -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">🎀 매일 아침 구워내는 100% 수제 디저트</span>
+        <h1 class="hero-title">
+          달콤한 행복,<br>
+          <span class="highlight">Maron</span>과 함께
+        </h1>
+        <p class="hero-subtitle">
+          귀엽고 맛있는 마카롱! 프랑스산 고급 고메 버터와 100% 캘리포니아 아몬드 가루로
+          달지 않고 쫀득한 황금 비율의 수제 마카롱을 만듭니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary btn-lg">시그니처 메뉴 보기</a>
+          <a href="#gift" class="btn btn-outline btn-lg">선물세트 구경하기</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>4.9점 / 5.0</strong>
+            <span>고객 만족도 (5,200+ 리뷰)</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <strong>당일 생산</strong>
+            <span>매일 신선한 당일 한정 수량</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 히어로 마카롱 애니메이션 쇼케이스 -->
+      <div class="hero-visual">
+        <div class="hero-showcase-card">
+          <!-- 호버 시 통통 튀는 인터랙션 마카롱 트리오 (클릭 시 상세 & 구매 페이지 이동) -->
+          <div class="macaron-trio">
+            <!-- 1. 딸기마카롱 링크 -->
+            <a href="strawberry.html" class="trio-item item-strawberry" title="딸기마카롱 소개 및 구매 페이지로 이동">
+              <div class="macaron-icon pure-css strawberry">
+                <div class="coque top">
+                  <span class="shine"></span>
+                  <div class="pied"></div>
+                </div>
+                <div class="cream"></div>
+                <div class="coque bottom">
+                  <div class="pied"></div>
+                </div>
+              </div>
+              <span class="trio-label">딸기마카롱</span>
+            </a>
+
+            <!-- 2. 민트초코 마카롱 링크 -->
+            <a href="mint.html" class="trio-item item-mint" title="민트초코 마카롱 소개 및 구매 페이지로 이동">
+              <div class="macaron-icon pure-css mint">
+                <div class="coque top">
+                  <span class="shine"></span>
+                  <div class="pied"></div>
+                </div>
+                <div class="cream choco"></div>
+                <div class="coque bottom">
+                  <div class="pied"></div>
+                </div>
+              </div>
+              <span class="trio-label">민트초코 마카롱</span>
+            </a>
+
+            <!-- 3. 레드벨벳 마카롱 링크 -->
+            <a href="redvelvet.html" class="trio-item item-redvelvet" title="레드벨벳 마카롱 소개 및 구매 페이지로 이동">
+              <div class="macaron-icon svg-type no-shadow">
+                <svg viewBox="14 21 72 54" width="96" height="72">
+                  <rect x="18" y="58" width="64" height="14" rx="7" fill="#9f1239" />
+                  <ellipse cx="50" cy="64" rx="32" ry="7" fill="#be123c" />
+                  <path d="M18,65 Q25,72 35,68 Q45,74 55,68 Q65,74 75,68 Q82,72 82,65" stroke="#881337"
+                    stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  <path d="M22,70 C28,78 72,78 78,70" fill="#9f1239" />
+                  <rect x="20" y="47" width="60" height="15" rx="7.5" fill="#fdfbf7" />
+                  <ellipse cx="50" cy="54" rx="29" ry="6" fill="#ffffff" />
+                  <path d="M16,46 C16,22 84,22 84,46 C84,50 16,50 16,46 Z" fill="#be123c" />
+                  <ellipse cx="50" cy="46" rx="34" ry="6.5" fill="#9f1239" />
+                  <path d="M16,46 Q24,53 34,49 Q44,55 54,49 Q64,55 74,49 Q84,53 84,46" stroke="#881337"
+                    stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  <path d="M30,30 C40,24 60,24 70,30" stroke="rgba(255,255,255,0.7)" stroke-width="3"
+                    stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+              <span class="trio-label">레드벨벳 마카롱</span>
+            </a>
+          </div>
+          <div class="showcase-deco-tag">마롱의 특제 마카롱</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 브랜드 소개 및 원칙 ==================== -->
+  <section id="about" class="about-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">OUR SPECIAL RECIPE</span>
+        <h2 class="section-title">Maron이 특별한 3가지 이유</h2>
+        <p class="section-subtitle">건강하고 기분 좋은 달콤함을 위해 타협하지 않는 원칙을 지킵니다.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌰</div>
+          <h3>100% 캘리포니아 아몬드</h3>
+          <p>밀가루를 섞지 않고 최상급 순수 아몬드 파우더만을 사용하여 겉은 바삭하고 속은 쫀득한 이상적인 꼬끄를 완성합니다.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧈</div>
+          <h3>프랑스산 고급 고메 버터</h3>
+          <p>풍미가 깊은 프랑스 정통 발효 버터를 베이스로 만들어 입안에서 겉돌지 않고 부드럽게 사르르 녹아내립니다.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍯</div>
+          <h3>기분 좋은 저당 레시피</h3>
+          <p>설탕량을 과감히 줄여 마카롱 본연의 고소함과 풍부한 필링의 맛을 오롯이 느끼실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 마카롱 메뉴 라인업 ==================== -->
+  <section id="menu" class="menu-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">SIGNATURE LINEUP</span>
+        <h2 class="section-title">시그니처 마카롱 컬렉션</h2>
+        <p class="section-subtitle">매일 직접 빚고 샌드하는 사랑스러운 수제 마카롱을 만나보세요.</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- 1. 딸기마카롱 -->
+        <article class="menu-card">
+          <div class="menu-badge best">BEST</div>
+          <a href="strawberry.html" class="menu-icon-wrap" title="딸기마카롱 상세 및 구매하기">
+            <div class="macaron-icon pure-css strawberry">
+              <div class="coque top">
+                <span class="shine"></span>
+                <div class="pied"></div>
+              </div>
+              <div class="cream"></div>
+              <div class="coque bottom">
+                <div class="pied"></div>
+              </div>
+            </div>
+          </a>
+          <div class="menu-body">
+            <h3 class="menu-name"><a href="strawberry.html">딸기마카롱</a></h3>
+            <p class="menu-desc">국산 생딸기의 상큼함과 달콤한 바닐라 크림이 완벽한 조화를 이루는 스테디셀러</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩2,800</span>
+              <a href="strawberry.html" class="btn-cart" title="상세 및 구매">상세/구매</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 민트초코 마카롱 -->
+        <article class="menu-card">
+          <div class="menu-badge pop">HOT</div>
+          <a href="mint.html" class="menu-icon-wrap" title="민트초코 마카롱 상세 및 구매하기">
+            <div class="macaron-icon pure-css mint">
+              <div class="coque top">
+                <span class="shine"></span>
+                <div class="pied"></div>
+              </div>
+              <div class="cream choco"></div>
+              <div class="coque bottom">
+                <div class="pied"></div>
+              </div>
+            </div>
+          </a>
+          <div class="menu-body">
+            <h3 class="menu-name"><a href="mint.html">민트초코 마카롱</a></h3>
+            <p class="menu-desc">상쾌하고 깔끔한 민트향에 벨기에산 다크 가나슈 크림이 듬뿍 들어간 마성의 마카롱</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩2,800</span>
+              <a href="mint.html" class="btn-cart" title="상세 및 구매">상세/구매</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 레드벨벳 마카롱 (그림자 없음) -->
+        <article class="menu-card">
+          <div class="menu-badge special">SIGNATURE</div>
+          <a href="redvelvet.html" class="menu-icon-wrap" title="레드벨벳 마카롱 상세 및 구매하기">
+            <div class="macaron-icon svg-type no-shadow">
+              <svg viewBox="14 21 72 54" width="96" height="72">
+                <rect x="18" y="58" width="64" height="14" rx="7" fill="#9f1239" />
+                <ellipse cx="50" cy="64" rx="32" ry="7" fill="#be123c" />
+                <path d="M18,65 Q25,72 35,68 Q45,74 55,68 Q65,74 75,68 Q82,72 82,65" stroke="#881337" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" />
+                <path d="M22,70 C28,78 72,78 78,70" fill="#9f1239" />
+                <rect x="20" y="47" width="60" height="15" rx="7.5" fill="#fdfbf7" />
+                <ellipse cx="50" cy="54" rx="29" ry="6" fill="#ffffff" />
+                <path d="M16,46 C16,22 84,22 84,46 C84,50 16,50 16,46 Z" fill="#be123c" />
+                <ellipse cx="50" cy="46" rx="34" ry="6.5" fill="#9f1239" />
+                <path d="M16,46 Q24,53 34,49 Q44,55 54,49 Q64,55 74,49 Q84,53 84,46" stroke="#881337" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" />
+                <path d="M30,30 C40,24 60,24 70,30" stroke="rgba(255,255,255,0.7)" stroke-width="3"
+                  stroke-linecap="round" fill="none" />
+              </svg>
+            </div>
+          </a>
+          <div class="menu-body">
+            <h3 class="menu-name"><a href="redvelvet.html">레드벨벳 마카롱</a></h3>
+            <p class="menu-desc">매혹적인 딥 레드 코코아 꼬끄 사이에 고소하고 산뜻한 끼리 크림치즈를 가득 채운 시그니처</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩3,000</span>
+              <a href="redvelvet.html" class="btn-cart" title="상세 및 구매">상세/구매</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 순수우유 바닐라 마카롱 -->
+        <article class="menu-card">
+          <div class="menu-icon-wrap">
+            <div class="macaron-icon pure-css vanilla">
+              <div class="coque top">
+                <span class="shine"></span>
+                <div class="pied"></div>
+              </div>
+              <div class="cream"></div>
+              <div class="coque bottom">
+                <div class="pied"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-body">
+            <h3 class="menu-name">순수우유 바닐라</h3>
+            <p class="menu-desc">마다가스카르산 고급 천연 바닐라빈과 서울우유 생크림의 포근하고 깊은 우유 풍미</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩2,800</span>
+              <button type="button" class="btn-cart" title="장바구니 담기">담기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 블루베리 요거트 마카롱 -->
+        <article class="menu-card">
+          <div class="menu-icon-wrap">
+            <div class="macaron-icon pure-css blueberry">
+              <div class="coque top">
+                <span class="shine"></span>
+                <div class="pied"></div>
+              </div>
+              <div class="cream berry"></div>
+              <div class="coque bottom">
+                <div class="pied"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-body">
+            <h3 class="menu-name">블루베리 요거트</h3>
+            <p class="menu-desc">그릭 요거트 크림 속에 수제 야생 블루베리 콩포트 잼이 톡톡 터지는 싱그러운 맛</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩2,900</span>
+              <button type="button" class="btn-cart" title="장바구니 담기">담기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 황치즈 뽀또 마카롱 -->
+        <article class="menu-card">
+          <div class="menu-icon-wrap">
+            <div class="macaron-icon pure-css cheddar">
+              <div class="coque top">
+                <span class="shine"></span>
+                <div class="pied"></div>
+              </div>
+              <div class="cream cheese"></div>
+              <div class="coque bottom">
+                <div class="pied"></div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-body">
+            <h3 class="menu-name">황치즈 뽀또</h3>
+            <p class="menu-desc">단짠단짠의 정석! 진한 미국산 체다치즈 크림과 바삭한 크래커 향미의 완벽한 조화</p>
+            <div class="menu-meta">
+              <span class="menu-price">₩2,900</span>
+              <button type="button" class="btn-cart" title="장바구니 담기">담기</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 선물세트 섹션 ==================== -->
+  <section id="gift" class="gift-section">
+    <div class="section-container">
+      <div class="gift-banner">
+        <div class="gift-content">
+          <span class="section-tag light">PREMIUM GIFT BOX</span>
+          <h2 class="gift-title">마음을 전하는 가장 달콤한 선물</h2>
+          <p class="gift-desc">
+            소중한 분께 전하는 달콤한 감동. 전용 고급 박스와 실크 리본 포장, 보냉 파우치가 함께 제공됩니다.
+            생일, 기념일, 답례품으로 언제나 사랑받는 선물 세트입니다.
+          </p>
+          <div class="gift-boxes-list">
+            <div class="gift-box-option">
+              <h3>스위트 6구 세트</h3>
+              <p>인기 시그니처 6종 구성</p>
+              <strong>₩17,500</strong>
+            </div>
+            <div class="gift-box-option featured">
+              <div class="badge-rec">추천</div>
+              <h4>로맨틱 12구 세트</h4>
+              <p>전 메뉴 풀컬렉션 12종 + 메시지 카드</p>
+              <strong>₩34,000</strong>
+            </div>
+          </div>
+          <div class="gift-actions">
+            <a href="#store" class="btn btn-primary btn-lg">선물포장 예약하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 고객 리뷰 섹션 ==================== -->
+  <section id="review" class="review-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">SWEET REVIEWS</span>
+        <h2 class="section-title">고객님들이 전해주신 달콤한 후기</h2>
+        <p class="section-subtitle">정성을 다해 구워낸 마카롱을 맛보신 고객님들의 솔직한 이야기입니다.</p>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"디저트 덕후라 유명한 곳 많이 다녀봤는데 여긴 진짜 꼬끄가 쫀득쫀득해요! 너무 달지 않아서 어르신들도 맛있다고 하셨어요."</p>
+          <div class="review-user">
+            <div class="user-avatar">🍓</div>
+            <div class="user-info">
+              <strong>이지은 님</strong>
+              <span>구매: 스위트 6구 세트 (딸기, 레드벨벳 외)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"민트초코 마카롱 민초단 필수입니다! 가나슈가 진짜 고급스럽고 민트와의 밸런스가 최고예요. 친구 선물로 12구 또 주문했어요."</p>
+          <div class="review-user">
+            <div class="user-avatar">🌿</div>
+            <div class="user-info">
+              <strong>박민우 님</strong>
+              <span>구매: 민트초코, 황치즈 마카롱</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"포장이 너무 예뻐서 받는 순간 기분이 좋아져요! 크림치즈 듬뿍 들어간 레드벨벳은 커피랑 먹으면 정말 천국입니다."</p>
+          <div class="review-user">
+            <div class="user-avatar">☕</div>
+            <div class="user-info">
+              <strong>김서연 님</strong>
+              <span>구매: 로맨틱 12구 선물세트</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 매장 안내 및 오픈 시간 ==================== -->
+  <section id="store" class="store-section">
+    <div class="section-container">
+      <div class="store-card">
+        <div class="store-info">
+          <span class="section-tag">STORE & VISIT</span>
+          <h2 class="store-title">Maron 아뜰리에</h2>
+          <p class="store-desc">갓 구운 신선한 마카롱과 향긋한 스페셜티 커피가 준비되어 있습니다.</p>
+
+          <ul class="store-details">
+            <li>
+              <strong>📍 위치</strong>
+              <span>서울시 마포구 달콤로 12길 7, 1층 Maron</span>
+            </li>
+            <li>
+              <strong>⏰ 운영 시간</strong>
+              <span>화 - 일요일 11:30 - 20:00 (월요일 정기 휴무 / 디저트 소진 시 조기 마감)</span>
+            </li>
+            <li>
+              <strong>📞 주문 및 예약 문의</strong>
+              <span>02-1234-5678 (인스타그램 DM 또는 전화 예약 가능)</span>
+            </li>
+            <li>
+              <strong>🚗 포장 및 배달</strong>
+              <span>매장 앞 잠시 정차 가능 / 배달의민족, 쿠팡이츠 배달 주문 가능</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. 푸터 (Footer) ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-logo footer-logo">
+            <div class="mini-macaron-icon">
+              <div class="mini-coque top"></div>
+              <div class="mini-cream"></div>
+              <div class="mini-coque bottom"></div>
+            </div>
+            <span class="logo-text">Maron</span>
+          </div>
+          <p class="footer-slogan">당신의 하루에 기분 좋은 달콤함을 선물합니다.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h3>메뉴</h3>
+            <a href="#menu">시그니처 마카롱</a>
+            <a href="#gift">선물세트</a>
+            <a href="#menu">스페셜 커피 & 티</a>
+          </div>
+          <div class="footer-col">
+            <h3>안내</h3>
+            <a href="#about">브랜드 철학</a>
+            <a href="#store">매장 위치</a>
+            <a href="#store">단체 예약 및 답례품</a>
+          </div>
+          <div class="footer-col">
+            <h3>SNS</h3>
+            <a href="#instagram">Instagram (@maron_sweet)</a>
+            <a href="#kakaotalk">KakaoTalk (@Maron)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Maron. All rights reserved. Made with Pure CSS.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
