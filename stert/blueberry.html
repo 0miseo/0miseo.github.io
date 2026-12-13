@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>블루베리 요거트 마카롱 - Maron 시그니처 디저트</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;800&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="page-detail theme-blueberry">
+
+  <!-- ==================== 상단 헤더 ==================== -->
+  <header class="header">
+    <div class="header-container">
+      <div class="detail-header-nav">
+        <a href="index.html" class="btn-back">← 메인 홈으로</a>
+      </div>
+
+      <a href="index.html" class="brand-logo">
+        <div class="mini-macaron-icon">
+          <div class="mini-coque top"></div>
+          <div class="mini-cream"></div>
+          <div class="mini-coque bottom"></div>
+        </div>
+        <span class="logo-text">Maron</span>
+      </a>
+
+      <div class="header-cta">
+        <a href="#order-form" class="btn btn-primary btn-sm">지금 주문하기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 상품 구매 & 히어로 섹션 ==================== -->
+  <section class="detail-hero-section">
+    <div class="detail-hero-grid">
+      <!-- 좌측: 대형 마카롱 쇼케이스 -->
+      <div class="detail-visual-box">
+        <div class="detail-macaron-stage">
+          <div class="macaron-icon pure-css blueberry large-macaron" title="싱그럽고 상큼한 블루베리 요거트 마카롱">
+            <div class="coque top">
+              <span class="shine"></span>
+              <div class="pied"></div>
+            </div>
+            <div class="cream berry"></div>
+            <div class="coque bottom">
+              <div class="pied"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-badge-group">
+          <span class="visual-badge">🫐 와일드 블루베리 과육</span>
+          <span class="visual-badge">🥣 꾸덕한 그릭 요거트</span>
+          <span class="visual-badge">✨ 싱그러운 베리 콩포트</span>
+        </div>
+      </div>
+
+      <!-- 우측: 상품 정보 및 주문 폼 -->
+      <div class="detail-info-box">
+        <span class="product-tag">FRESH & TANGY</span>
+        <h1 class="product-title">블루베리 요거트</h1>
+        <p class="product-eng-title">Wild Blueberry Yogurt Macaron</p>
+
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <strong>4.9점</strong>
+          <span>(고객 후기 1,180개)</span>
+        </div>
+
+        <div class="product-price-wrap">
+          <span class="product-price">₩2,900</span>
+          <span class="product-price-unit">/ 1개입 (개별 밀봉 포장)</span>
+        </div>
+
+        <p class="product-desc">
+          보랏빛 몽환적인 파스텔 꼬끄 사이에 진하고 꾸덕한 수제 그릭 요거트 크림과 톡톡 터지는
+          야생 블루베리 콩포트 잼을 가득 채워 입안 가득 싱그러움이 번지는 마카롱입니다.
+        </p>
+
+        <!-- 맛 밸런스 프로필 -->
+        <div class="taste-profile-wrap">
+          <h2>🫐 테이스팅 밸런스</h2>
+          <div class="taste-bar-list">
+            <div class="taste-bar-item">
+              <span>산뜻한 요거트</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 94%;"></div>
+              </div>
+              <span class="taste-score">4.7 / 5</span>
+            </div>
+            <div class="taste-bar-item">
+              <span>베리 과즙감</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 90%;"></div>
+              </div>
+              <span class="taste-score">4.5 / 5</span>
+            </div>
+            <div class="taste-bar-item">
+              <span>꼬끄 쫀득함</span>
+              <div class="taste-meter">
+                <div class="taste-meter-fill" style="width: 93%;"></div>
+              </div>
+              <span class="taste-score">4.7 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 구매 옵션 선택 -->
+        <form id="order-form" class="order-form"
+          onsubmit="event.preventDefault(); alert('블루베리 요거트 마카롱이 주문 목록에 담겼습니다! 🫐🥣');">
+          <div class="form-row">
+            <label class="form-label">주문 수량</label>
+            <div class="qty-selector">
+              <input type="number" class="qty-input" value="1" min="1" max="50">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">포장 패키지</label>
+            <select class="package-select">
+              <option value="single">단품 개별 위생 포장 (기본)</option>
+              <option value="box6">로맨틱 6구 선물 상자 (+₩1,000)</option>
+              <option value="box12">프리미엄 12구 선물 상자 (+₩2,000)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">신선 보냉팩</label>
+            <label class="icepack-label">
+              <input type="checkbox" checked>
+              <span>안심 보냉팩 + 아이스젤 추가 (+₩500)</span>
+            </label>
+          </div>
+
+          <div class="purchase-cta-group" style="margin-top: 20px;">
+            <button type="submit" class="btn-add-cart">장바구니 담기</button>
+            <button type="submit" class="btn-buy-now">바로 구매하기 🫐</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 파티시에 시크릿 스토리 ==================== -->
+  <section class="story-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">TASTING NOTE & STORY</span>
+        <h2 class="section-title">블루베리 요거트가 특별한 이유</h2>
+        <p class="section-subtitle">생과육의 탱글한 식감과 상큼한 요거트가 어우러진 기분 좋은 산뜻함</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-card-icon">🫐</div>
+          <h3>야생 블루베리 수제 잼</h3>
+          <p>과육이 살아있는 북미산 와일드 블루베리를 약불에서 정성스레 졸여내어 씹을 때마다 상큼한 과즙이 톡톡 터집니다.</p>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-icon">🥣</div>
+          <h3>꾸덕한 그릭 요거트 크림</h3>
+          <p>유청을 직접 빼내어 꾸덕하게 만든 그릭 요거트를 베이스로 사용해, 가볍고 산뜻하면서도 깊은 풍미를 전합니다.</p>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-icon">🍹</div>
+          <h3>추천 페어링 음료</h3>
+          <p>청량한 레몬 에이드나 스파클링 워터, 깔끔한 아이스 화이트 티와 함께 드시면 상큼함이 더욱 살아납니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 다른 마카롱 둘러보기 ==================== -->
+  <section class="explore-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">OTHER FLAVORS</span>
+        <h2 class="section-title">다른 시그니처 마카롱도 만나보세요</h2>
+      </div>
+
+      <div class="explore-grid">
+        <!-- 순수우유 바닐라 이동 카드 -->
+        <a href="vanilla.html" class="explore-card">
+          <div class="macaron-icon pure-css vanilla">
+            <div class="coque top"><span class="shine"></span>
+              <div class="pied"></div>
+            </div>
+            <div class="cream"></div>
+            <div class="coque bottom">
+              <div class="pied"></div>
+            </div>
+          </div>
+          <div class="explore-card-info">
+            <h4>순수우유 바닐라</h4>
+            <p>마다가스카르 천연 바닐라빈과 1A 등급 우유 생크림</p>
+            <span class="explore-link-text">상세보기 및 구매하기 →</span>
+          </div>
+        </a>
+
+        <!-- 황치즈 뽀또 이동 카드 -->
+        <a href="cheese.html" class="explore-card">
+          <div class="macaron-icon pure-css cheddar">
+            <div class="coque top"><span class="shine"></span>
+              <div class="pied"></div>
+            </div>
+            <div class="cream cheese"></div>
+            <div class="coque bottom">
+              <div class="pied"></div>
+            </div>
+          </div>
+          <div class="explore-card-info">
+            <h4>황치즈 뽀또</h4>
+            <p>단짠단짠 진한 체다치즈와 바삭한 크래커 향미</p>
+            <span class="explore-link-text">상세보기 및 구매하기 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 푸터 ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Maron. All rights reserved. Made with Pure CSS.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

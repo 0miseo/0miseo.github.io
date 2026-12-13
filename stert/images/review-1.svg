@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- 따뜻한 원목 카페 테이블 배경 -->
+    <linearGradient id="woodBg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3dec7"/>
+      <stop offset="50%" stop-color="#e7c6a4"/>
+      <stop offset="100%" stop-color="#d8ae86"/>
+    </linearGradient>
+    <!-- 햇살 비침 -->
+    <radialGradient id="sunLight1" cx="25%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="rgba(255,250,235,0.65)"/>
+      <stop offset="60%" stop-color="rgba(255,245,220,0.1)"/>
+      <stop offset="100%" stop-color="rgba(110,70,40,0.18)"/>
+    </radialGradient>
+    <!-- 화이트 박스 그림자 -->
+    <filter id="boxShadow1" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="8" dy="16" stdDeviation="14" flood-color="#5c3b24" flood-opacity="0.28"/>
+    </filter>
+    <!-- 마카롱 그림자 -->
+    <filter id="macShadow1" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#3a1e18" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 카페 원목 테이블 -->
+  <rect width="800" height="600" fill="url(#woodBg1)"/>
+  <!-- 은은한 나무 결 -->
+  <g stroke="#c89a6e" stroke-width="2" opacity="0.22" fill="none">
+    <path d="M0,75 Q240,60 520,80 T800,68"/>
+    <path d="M0,185 Q300,198 600,178 T800,190"/>
+    <path d="M0,310 Q220,295 490,315 T800,305"/>
+    <path d="M0,445 Q310,460 580,440 T800,455"/>
+    <path d="M0,550 Q260,540 530,558 T800,545"/>
+  </g>
+
+  <!-- 핑크 냅킨 -->
+  <polygon points="40,420 260,360 320,580 70,600" fill="#ffe4e9" opacity="0.92"/>
+  <polygon points="40,420 260,360 250,375 50,432" fill="#ffc4d1" opacity="0.5"/>
+
+  <!-- 마카롱 6구 선물 상자 (열린 화이트 베이커리 박스) -->
+  <g filter="url(#boxShadow1)">
+    <!-- 상자 뚜껑 (위쪽으로 살짝 젖혀진 모습) -->
+    <rect x="145" y="42" width="510" height="105" rx="14" fill="#fffdf9" stroke="#eadfda" stroke-width="2"/>
+    <rect x="165" y="56" width="470" height="76" rx="8" fill="#fff5f7"/>
+    <path d="M360,88 C365,78 435,78 440,88" stroke="#ff758f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="400" cy="95" r="14" fill="none" stroke="#ff758f" stroke-width="2"/>
+    <circle cx="400" cy="95" r="5" fill="#ff758f"/>
+
+    <!-- 하단 6구 트레이 본체 -->
+    <rect x="145" y="135" width="510" height="365" rx="16" fill="#ffffff" stroke="#e6d6ce" stroke-width="3"/>
+    <!-- 유산지/트레이 안쪽 -->
+    <rect x="165" y="155" width="470" height="325" rx="10" fill="#fbf4ef" stroke="#ede1d9" stroke-width="1.5"/>
+    <!-- 칸막이 -->
+    <line x1="321" y1="160" x2="321" y2="475" stroke="#e8dad1" stroke-width="3"/>
+    <line x1="478" y1="160" x2="478" y2="475" stroke="#e8dad1" stroke-width="3"/>
+    <line x1="170" y1="318" x2="630" y2="318" stroke="#e8dad1" stroke-width="3"/>
+  </g>
+
+  <!-- 1번 칸: 딸기마카롱 -->
+  <g transform="translate(243, 238)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#e04b68"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#fff6cf"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#ff758f"/>
+    <ellipse cx="-14" cy="-5" rx="22" ry="7" fill="rgba(255,255,255,0.45)" transform="rotate(-12)"/>
+    <!-- 생딸기 토핑 포인트 -->
+    <circle cx="-12" cy="18" r="5" fill="#e11d48"/>
+    <circle cx="15" cy="17" r="4" fill="#be123c"/>
+  </g>
+
+  <!-- 2번 칸: 레드벨벳 마카롱 -->
+  <g transform="translate(400, 238)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#881337"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#fffdf8"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#be123c"/>
+    <ellipse cx="-12" cy="-5" rx="20" ry="7" fill="rgba(255,255,255,0.38)" transform="rotate(-10)"/>
+    <!-- 레드벨벳 크럼 -->
+    <circle cx="-6" cy="-1" r="2.5" fill="#881337"/>
+    <circle cx="8" cy="2" r="2" fill="#9f1239"/>
+  </g>
+
+  <!-- 3번 칸: 딸기마카롱 -->
+  <g transform="translate(556, 238)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#e04b68"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#fff6cf"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#ff859d"/>
+    <ellipse cx="-14" cy="-5" rx="22" ry="7" fill="rgba(255,255,255,0.45)" transform="rotate(-12)"/>
+  </g>
+
+  <!-- 4번 칸: 순수우유 바닐라 -->
+  <g transform="translate(243, 396)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#eab308"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#ffffff"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#fef08a"/>
+    <ellipse cx="-14" cy="-5" rx="22" ry="7" fill="rgba(255,255,255,0.55)" transform="rotate(-10)"/>
+  </g>
+
+  <!-- 5번 칸: 레드벨벳 마카롱 -->
+  <g transform="translate(400, 396)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#881337"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#ffffff"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#9f1239"/>
+    <ellipse cx="-12" cy="-5" rx="22" ry="7" fill="rgba(255,255,255,0.4)" transform="rotate(-12)"/>
+  </g>
+
+  <!-- 6번 칸: 블루베리 요거트 -->
+  <g transform="translate(556, 396)" filter="url(#macShadow1)">
+    <ellipse cx="0" cy="24" rx="52" ry="18" fill="#8b5cf6"/>
+    <rect x="-50" y="6" width="100" height="22" rx="10" fill="#fbcfe8"/>
+    <ellipse cx="0" cy="3" rx="54" ry="19" fill="#c4b5fd"/>
+    <ellipse cx="-14" cy="-5" rx="22" ry="7" fill="rgba(255,255,255,0.5)" transform="rotate(-10)"/>
+  </g>
+
+  <!-- 실크 리본 끝자락 (우측 하단) -->
+  <path d="M580,520 Q650,480 730,525 Q690,565 615,545 Z" fill="#ff758f" opacity="0.88"/>
+  <path d="M620,535 Q675,555 760,590" stroke="#ff5277" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+  <!-- 창가 자연광 오버레이 -->
+  <rect width="800" height="600" fill="url(#sunLight1)" pointer-events="none"/>
+</svg>
